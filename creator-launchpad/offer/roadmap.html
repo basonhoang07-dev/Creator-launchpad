@@ -632,9 +632,13 @@ function syncProgress() {
    A bare visit gets the wall, not the roadmap: no lessons, no phases, just
    where theirs comes from. A completed profile from before the gate counts
    as access on that device; those leads already gave their details and
-   locking them out of their own roadmap would be petty. */
+   locking them out of their own roadmap would be petty.
+   The evergreen link (#r= with ev:1) is the one link the team sends
+   everyone, so it opens the roadmap by itself too. It came after the gate
+   and was never let through it: without this, it showed the wall unless an
+   access code (&k=) was tacked on. */
 function hasAccess() {
-  return !!(profile.accessCode || profile.access || profile.email);
+  return !!(profile.accessCode || profile.access || profile.email || profile.evergreen);
 }
 function renderGate() {
   document.getElementById('root').innerHTML =
